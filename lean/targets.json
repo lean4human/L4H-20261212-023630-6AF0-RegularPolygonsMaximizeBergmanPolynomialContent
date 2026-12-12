@@ -24,6 +24,30 @@
           "value": "这一猜想问，在边数固定时，旋转对称性是否在每个有限逼近次数上都给出最优的凸多边形。它是 Pólya 多边形扭转刚度猜想的有限次逼近版本。"
         }
       },
+      "review": {
+        "boundary_cases": "Three sides and degree one are included. Constant polynomials belong to the approximation space for every positive degree. Open interiors give the same area integrals as the closed polygons because the boundary has area zero.",
+        "correspondence": {
+          "conclusion": "There exists an admissible regular polygon whose squared content dominates each admissible competitor. A competitor ties the regular value precisely when it is regular.",
+          "correspondence": "Squaring preserves order and equality for the nonnegative distances. The Lean witness, universal upper bound, and equality biconditional state the maximizing shape in the manuscript.",
+          "definitions": "The original polynomial space has a degree cap, and the Bergman content is the distance in the square-integrable functions on the region to that space. The target gives the squared distance by restricted planar integration.",
+          "hypotheses": "The side count is at least three and the degree is positive. All comparison regions are interiors of convex polygons with exactly the given number of extreme vertices and planar area one.",
+          "reviewer": "site-review-VqcXsz9qNjQoyQ6fyPWQ5wyvFvWh923MYxMbPQNYTns",
+          "scope": "The source is the original Conjecture One dot One by Kraus and Simanek. The two triangle corollaries cover degrees one and two and the separately numbered nonattainment conjecture concerns all simple polygons.",
+          "source_statement": "Page two of the first arXiv version identifies the regular polygon as the maximizing convex polygon of area one for every allowed side count and positive approximation degree."
+        },
+        "dependencies": "The one proposition imports Mathlib and uses its standard complex, polynomial, convex hull, measure, integration, and real order definitions. The argument is assessed at the level of source correspondence.",
+        "domains": "Both integer parameters range over natural numbers under explicit lower bounds. The regions live in the complex plane with real convex geometry, complex polynomial coefficients, and planar Lebesgue area.",
+        "evidence": {
+          "audit_sha256": "af0b80e87027c6768d683aa10ad8c4de8296d4ed0b534269eabdf55015df56f9",
+          "owner_pull_request": 1,
+          "proposal_sha256": "715b23f60678b009812cf772a4a4f1b6374d801bf02fd638286d5172de283057"
+        },
+        "nonvacuity": "A nondegenerate regular polygon exists for every side count at least three and can be scaled to area one. The zero polynomial supplies a finite error, and the nonnegative errors have a lower bound.",
+        "preparer": "site-publication-fbae498d2808b300cbbdfc16f07504b093013ff2",
+        "reviewer": "site-review-VqcXsz9qNjQoyQ6fyPWQ5wyvFvWh923MYxMbPQNYTns",
+        "source_sha256": "6fe65822d4515eea5a9d93412be3001881b4364be5d11944f6b9b3482687bfeb",
+        "target_digest": "b7830c02be62234e24082765e0f6bbf1ba9c61cb765e046499410f10037b52ae"
+      },
       "source": {
         "authors": [
           "Adam Kraus",
@@ -35,7 +59,7 @@
         "revision": "fbae498d2808b300cbbdfc16f07504b093013ff2",
         "sha256": "6fe65822d4515eea5a9d93412be3001881b4364be5d11944f6b9b3482687bfeb"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "b7830c02be62234e24082765e0f6bbf1ba9c61cb765e046499410f10037b52ae"
     }
   }

@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261212-023630-6AF0-RegularPolygonsMaximizeBergmanPolynomialContent",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every pair of integers $n\\ge 3$ and $N\\ge 1$, let $\\mathcal P_N$ be the space of complex polynomials of degree at most $N$. For a bounded planar domain $\\Omega$, define\n\n$$\\rho_N(\\Omega)=\\inf_{p\\in\\mathcal P_N}\\int_\\Omega\\lvert\\overline{z}-p(z)\\rvert^2\\,dA(z).$$\n\nIts Bergman $N$-polynomial content is $\\sqrt{\\rho_N(\\Omega)}$. The conjecture asserts that a regular $n$-gon $R$ of area one attains the maximum among all convex $n$-gons of area one. Thus every convex $n$-gon $\\Omega$ of area one satisfies $\\rho_N(\\Omega)\\le \\rho_N(R)$, with equality exactly when $\\Omega$ is regular.",
+          "title": "Regular polygons maximize Bergman polynomial content",
+          "value": "The conjecture asks whether rotational symmetry determines the optimal convex polygon at every finite polynomial degree and fixed number of sides. It gives a finite-degree counterpart to Pólya's polygonal conjecture for torsional rigidity."
+        },
+        "zh": {
+          "statement": "对任意整数 $n\\ge 3$ 和 $N\\ge 1$，令 $\\mathcal P_N$ 为次数至多为 $N$ 的复系数多项式构成的空间。对有界平面区域 $\\Omega$，定义\n\n$$\\rho_N(\\Omega)=\\inf_{p\\in\\mathcal P_N}\\int_\\Omega\\lvert\\overline{z}-p(z)\\rvert^2\\,dA(z).$$\n\n其 Bergman $N$ 次多项式含量为 $\\sqrt{\\rho_N(\\Omega)}$。猜想断言，在所有面积为一的凸 $n$ 边形中，面积为一的正 $n$ 边形 $R$ 取得最大值。即对每个面积为一的凸 $n$ 边形 $\\Omega$，都有 $\\rho_N(\\Omega)\\le \\rho_N(R)$，且等号成立当且仅当 $\\Omega$ 是正多边形。",
+          "title": "正多边形使 Bergman 多项式含量达到最大",
+          "value": "这一猜想问，在边数固定时，旋转对称性是否在每个有限逼近次数上都给出最优的凸多边形。它是 Pólya 多边形扭转刚度猜想的有限次逼近版本。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Adam Kraus",
+          "Brian Simanek"
+        ],
+        "locator": "Page two, Conjecture One dot One, with the definition of Bergman polynomial content earlier on the same page.",
+        "path": "README.md",
+        "prior_credit": "Adam Kraus and Brian Simanek proposed the conjecture. Their Corollaries Two dot Eight and Two dot Eleven prove the triangle cases for approximation degrees one and two, respectively.\n\nAdam Kraus 与 Brian Simanek 提出此猜想，并在推论二点八和推论二点十一中分别证明了三角形的一次和二次逼近情形。",
+        "revision": "fbae498d2808b300cbbdfc16f07504b093013ff2",
+        "sha256": "6fe65822d4515eea5a9d93412be3001881b4364be5d11944f6b9b3482687bfeb"
+      },
+      "state": "preparing",
+      "target_digest": "b7830c02be62234e24082765e0f6bbf1ba9c61cb765e046499410f10037b52ae"
+    }
+  }
 }

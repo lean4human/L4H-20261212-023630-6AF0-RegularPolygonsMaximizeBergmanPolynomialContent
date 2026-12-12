@@ -1,0 +1,112 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every pair of integers $n\\ge 3$ and $N\\ge 1$",
+      "id": "parameters",
+      "lean_fragment": "∀ (n N : ℕ), 3 ≤ n → 0 < N →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Polygons are viewed as their open interiors in $\\mathbb C$. A convex $n$-gon has exactly $n$ extreme vertices. The measure $dA$ is planar Lebesgue area.",
+      "id": "convex-polygon-domain",
+      "lean_fragment": "let isConvexPolygon (n : ℕ) (Ω : Set ℂ) : Prop :=\n    ∃ vertices : Fin n → ℂ,\n      Function.Injective vertices ∧\n        (∀ i : Fin n, vertices i ∉ convexHull ℝ {z : ℂ | ∃ j : Fin n, j ≠ i ∧ z = vertices j}) ∧\n        Ω = interior (convexHull ℝ (Set.range vertices))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "let $\\mathcal P_N$ be the space of complex polynomials of degree at most $N$. For a bounded planar domain $\\Omega$, define\n\n$$\\rho_N(\\Omega)=\\inf_{p\\in\\mathcal P_N}\\int_\\Omega\\lvert\\overline{z}-p(z)\\rvert^2\\,dA(z).$$\n\nIts Bergman $N$-polynomial content is $\\sqrt{\\rho_N(\\Omega)}$.",
+      "id": "polynomial-distance",
+      "lean_fragment": "let rho (N : ℕ) (Ω : Set ℂ) : ℝ :=\n    sInf {value : ℝ | ∃ p : Polynomial ℂ, p.natDegree ≤ N ∧\n      value = MeasureTheory.integral (MeasureTheory.Measure.restrict MeasureTheory.volume Ω)\n        (fun z : ℂ => ‖star z - p.eval z‖ ^ 2)}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The conjecture asserts that a regular $n$-gon $R$ of area one attains the maximum among all convex $n$-gons of area one.",
+      "id": "regular-shape",
+      "lean_fragment": "let isRegularPolygon (n : ℕ) (Ω : Set ℂ) : Prop :=\n    ∃ (center : ℂ) (radius phase : ℝ), 0 < radius ∧\n      Ω = interior (convexHull ℝ (Set.range fun i : Fin n =>\n        center + Complex.ofReal radius *\n          Complex.exp (Complex.ofReal (phase + 2 * Real.pi * (i.val : ℝ) / (n : ℝ)) *\n            Complex.I)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The conjecture asserts that a regular $n$-gon $R$ of area one attains the maximum among all convex $n$-gons of area one.",
+      "id": "unit-area-attainment",
+      "lean_fragment": "∃ R : Set ℂ, isConvexPolygon n R ∧ MeasureTheory.volume R = 1 ∧\n      isRegularPolygon n R ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Thus every convex $n$-gon $\\Omega$ of area one satisfies $\\rho_N(\\Omega)\\le \\rho_N(R)$",
+      "id": "universal-upper-bound",
+      "lean_fragment": "∀ Ω : Set ℂ, isConvexPolygon n Ω → MeasureTheory.volume Ω = 1 →\n        rho N Ω ≤ rho N R",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "with equality exactly when $\\Omega$ is regular.",
+      "id": "equality-classification",
+      "lean_fragment": "(rho N Ω = rho N R ↔ isRegularPolygon n Ω)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-fbae498d2808b300cbbdfc16f07504b093013ff2",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition defines the squared Bergman polynomial content by a least-squares integral and states the attained upper bound and its regular equality class for each allowed side count and degree.",
+      "credit": "Adam Kraus and Brian Simanek proposed the conjecture in the first arXiv version in 2023. Their Corollaries Two dot Eight and Two dot Eleven prove the unit-area triangle cases for degrees one and two, respectively.",
+      "motivation": "The authors ask how polygonal symmetry affects approximation of complex conjugation by polynomials of bounded degree. This gives a finite-degree analogue of Pólya’s polygonal extremum problem for torsional rigidity.",
+      "statement": "For every pair of integers $n\\ge 3$ and $N\\ge 1$, let $\\mathcal P_N$ be the space of complex polynomials of degree at most $N$. For a bounded planar domain $\\Omega$, define\n\n$$\\rho_N(\\Omega)=\\inf_{p\\in\\mathcal P_N}\\int_\\Omega\\lvert\\overline{z}-p(z)\\rvert^2\\,dA(z).$$\n\nIts Bergman $N$-polynomial content is $\\sqrt{\\rho_N(\\Omega)}$. The conjecture asserts that a regular $n$-gon $R$ of area one attains the maximum among all convex $n$-gons of area one. Thus every convex $n$-gon $\\Omega$ of area one satisfies $\\rho_N(\\Omega)\\le \\rho_N(R)$, with equality exactly when $\\Omega$ is regular.",
+      "title": "Regular polygons maximize Bergman polynomial content"
+    },
+    "zh": {
+      "contribution": "冻结命题以平方误差积分的下确界定义 Bergman 多项式含量的平方，并对每个允许的边数和次数陈述正多边形取到上界及等号的充要条件。",
+      "credit": "Adam Kraus 与 Brian Simanek 于二〇二三年在 arXiv 第一版中提出猜想。他们在推论二点八和推论二点十一中分别证明了单位面积三角形的一次与二次逼近情形。",
+      "motivation": "作者研究凸多边形的对称性如何影响有限次数多项式对复共轭函数的逼近。这是 Pólya 多边形扭转刚度极值问题的有限次数对应问题。",
+      "statement": "对任意整数 $n\\ge 3$ 和 $N\\ge 1$，令 $\\mathcal P_N$ 为次数至多为 $N$ 的复系数多项式构成的空间。对有界平面区域 $\\Omega$，定义\n\n$$\\rho_N(\\Omega)=\\inf_{p\\in\\mathcal P_N}\\int_\\Omega\\lvert\\overline{z}-p(z)\\rvert^2\\,dA(z).$$\n\n其 Bergman $N$ 次多项式含量为 $\\sqrt{\\rho_N(\\Omega)}$。猜想断言，在所有面积为一的凸 $n$ 边形中，面积为一的正 $n$ 边形 $R$ 取得最大值。即对每个面积为一的凸 $n$ 边形 $\\Omega$，都有 $\\rho_N(\\Omega)\\le \\rho_N(R)$，且等号成立当且仅当 $\\Omega$ 是正多边形。",
+      "title": "正多边形使 Bergman 多项式含量达到最大"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-023630-6AF0-RegularPolygonsMaximizeBergmanPolynomialContent",
+  "review_scope": {
+    "boundary_cases": "Three sides and degree one are included. Constant polynomials belong to the approximation space for every positive degree. Open interiors give the same area integrals as the closed polygons because the boundary has area zero.",
+    "correspondence": {
+      "conclusion": "There exists an admissible regular polygon whose squared content dominates each admissible competitor. A competitor ties the regular value precisely when it is regular.",
+      "correspondence": "Squaring preserves order and equality for the nonnegative distances. The Lean witness, universal upper bound, and equality biconditional state the maximizing shape in the manuscript.",
+      "definitions": "The original polynomial space has a degree cap, and the Bergman content is the distance in the square-integrable functions on the region to that space. The target gives the squared distance by restricted planar integration.",
+      "hypotheses": "The side count is at least three and the degree is positive. All comparison regions are interiors of convex polygons with exactly the given number of extreme vertices and planar area one.",
+      "reviewer": "site-review-VqcXsz9qNjQoyQ6fyPWQ5wyvFvWh923MYxMbPQNYTns",
+      "scope": "The source is the original Conjecture One dot One by Kraus and Simanek. The two triangle corollaries cover degrees one and two and the separately numbered nonattainment conjecture concerns all simple polygons.",
+      "source_statement": "Page two of the first arXiv version identifies the regular polygon as the maximizing convex polygon of area one for every allowed side count and positive approximation degree."
+    },
+    "dependencies": "The one proposition imports Mathlib and uses its standard complex, polynomial, convex hull, measure, integration, and real order definitions. The argument is assessed at the level of source correspondence.",
+    "domains": "Both integer parameters range over natural numbers under explicit lower bounds. The regions live in the complex plane with real convex geometry, complex polynomial coefficients, and planar Lebesgue area.",
+    "nonvacuity": "A nondegenerate regular polygon exists for every side count at least three and can be scaled to area one. The zero polynomial supplies a finite error, and the nonnegative errors have a lower bound.",
+    "preparer": "site-publication-fbae498d2808b300cbbdfc16f07504b093013ff2",
+    "reviewer": "site-review-VqcXsz9qNjQoyQ6fyPWQ5wyvFvWh923MYxMbPQNYTns",
+    "source_sha256": "6fe65822d4515eea5a9d93412be3001881b4364be5d11944f6b9b3482687bfeb",
+    "target_digest": "b7830c02be62234e24082765e0f6bbf1ba9c61cb765e046499410f10037b52ae"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Adam Kraus",
+      "Brian Simanek"
+    ],
+    "locator": "Page two, Conjecture One dot One, with the definition of Bergman polynomial content earlier on the same page.",
+    "path": "README.md",
+    "prior_credit": "Adam Kraus and Brian Simanek proposed the conjecture. Their Corollaries Two dot Eight and Two dot Eleven prove the triangle cases for approximation degrees one and two, respectively.\n\nAdam Kraus 与 Brian Simanek 提出此猜想，并在推论二点八和推论二点十一中分别证明了三角形的一次和二次逼近情形。",
+    "revision": "fbae498d2808b300cbbdfc16f07504b093013ff2",
+    "sha256": "6fe65822d4515eea5a9d93412be3001881b4364be5d11944f6b9b3482687bfeb"
+  },
+  "source_digest": "6fe65822d4515eea5a9d93412be3001881b4364be5d11944f6b9b3482687bfeb",
+  "sources": {
+    "README.md": {
+      "sha256": "6fe65822d4515eea5a9d93412be3001881b4364be5d11944f6b9b3482687bfeb"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let isConvexPolygon (n : ℕ) (Ω : Set ℂ) : Prop :=\n    ∃ vertices : Fin n → ℂ,\n      Function.Injective vertices ∧\n        (∀ i : Fin n, vertices i ∉ convexHull ℝ {z : ℂ | ∃ j : Fin n, j ≠ i ∧ z = vertices j}) ∧\n        Ω = interior (convexHull ℝ (Set.range vertices))\n  let isRegularPolygon (n : ℕ) (Ω : Set ℂ) : Prop :=\n    ∃ (center : ℂ) (radius phase : ℝ), 0 < radius ∧\n      Ω = interior (convexHull ℝ (Set.range fun i : Fin n =>\n        center + Complex.ofReal radius *\n          Complex.exp (Complex.ofReal (phase + 2 * Real.pi * (i.val : ℝ) / (n : ℝ)) *\n            Complex.I)))\n  let rho (N : ℕ) (Ω : Set ℂ) : ℝ :=\n    sInf {value : ℝ | ∃ p : Polynomial ℂ, p.natDegree ≤ N ∧\n      value = MeasureTheory.integral (MeasureTheory.Measure.restrict MeasureTheory.volume Ω)\n        (fun z : ℂ => ‖star z - p.eval z‖ ^ 2)}\n  ∀ (n N : ℕ), 3 ≤ n → 0 < N →\n    ∃ R : Set ℂ, isConvexPolygon n R ∧ MeasureTheory.volume R = 1 ∧\n      isRegularPolygon n R ∧\n      ∀ Ω : Set ℂ, isConvexPolygon n Ω → MeasureTheory.volume Ω = 1 →\n        rho N Ω ≤ rho N R ∧ (rho N Ω = rho N R ↔ isRegularPolygon n Ω)\n",
+    "state": "preparing",
+    "target_digest": "b7830c02be62234e24082765e0f6bbf1ba9c61cb765e046499410f10037b52ae"
+  },
+  "target_id": "proposition"
+}

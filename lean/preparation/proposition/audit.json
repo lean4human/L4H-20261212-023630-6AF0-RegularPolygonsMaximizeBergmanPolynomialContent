@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Triangles and degree one are included. The lower bounds remove side counts below three and the degree-zero objective from this conjecture.",
+      "clause": "parameters",
+      "conclusion": "For each allowed pair the same subsequent assertion requires a maximizing regular polygon and comparison against every eligible competitor.",
+      "definitions": "The first number counts extreme vertices of the polygon and the second denotes the maximum permitted polynomial degree.",
+      "dependencies": "The binder uses standard Mathlib naturals and their order. The strict positivity test on the degree is equivalent to a lower bound of one.",
+      "hypotheses": "The side count is at least three and the degree is positive. The paper uses a separate zero-inclusive natural-number notation for moment indices on page three.",
+      "nonvacuity": "The parameter pair consisting of three sides and degree one is admissible, and in fact every allowed side count admits a unit-area regular polygon.",
+      "quantifiers": "The side count and the approximation degree are universally quantified as two independent natural numbers before any polygon is chosen.",
+      "scope_and_credit": "These are the parameters of Kraus and Simanek’s Conjecture One dot One on page two. The conjecture covers every permitted pair of parameters.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The extreme vertices belong to the closed hull. With at least three such vertices the hull is two-dimensional, and its finite polygonal boundary has area zero.",
+      "clause": "convex-polygon-domain",
+      "conclusion": "The geometry restricts the comparison to convex polygons of the stated side count with the area integrated over their open interiors.",
+      "definitions": "The vertices are injective and each stays outside the convex hull of the other vertices. Their real convex hull has exactly the given extreme vertices and its interior is the region.",
+      "dependencies": "The definition uses the real convex hull of a finite subset of the complex plane, topological interior, and planar volume in the area constraints.",
+      "hypotheses": "The condition applies to the candidate and to every competitor. Area here is the standard planar Lebesgue measure on the complex plane.",
+      "nonvacuity": "The interior of a convex hull of equally spaced points on a circle supplies a region of the stated type for every admissible side count.",
+      "quantifiers": "For each candidate and each comparison region there must be a family indexed by the prescribed number of sides whose range generates that region.",
+      "scope_and_credit": "This implements the convex polygon class in the original conjecture on page two and the bounded Jordan region convention of the introduction.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The degree bound is inclusive and admits constants, including the zero polynomial, whose Lean natural degree is zero.",
+      "clause": "polynomial-distance",
+      "conclusion": "The paper’s Bergman polynomial content is the nonnegative square root of this number. Order and equality are preserved by squaring on nonnegative reals.",
+      "definitions": "The norm squared of the complex conjugate minus the evaluated polynomial integrates against volume restricted to the region. The infimum of these integrals is the squared distance.",
+      "dependencies": "The target uses Mathlib complex conjugation, polynomial evaluation, real infimum, and the real integral with respect to restricted planar volume.",
+      "hypotheses": "The admissible polynomials have complex coefficients and natural degree at most the chosen bound. The relevant polygonal interiors are measurable and bounded.",
+      "nonvacuity": "The zero polynomial supplies an integral value. Each integral is finite on the bounded polygonal region, and nonnegativity bounds the set of errors below.",
+      "quantifiers": "For a fixed approximation degree and region the infimum ranges over the real squared errors associated with every eligible complex polynomial.",
+      "scope_and_credit": "The polynomial space and squared distance appear before the conjecture on page two. The manuscript states the same definition in variational form.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The three-sided instance is an equilateral triangle. Positive radius prevents vertex collapse and the side count restriction keeps the angular divisor positive.",
+      "clause": "regular-shape",
+      "conclusion": "The description identifies all regular polygons of the given side count, including every choice of center and rotation.",
+      "definitions": "The vertices are equally spaced on a circle using one successive full-turn fraction per index. The region is the interior of their real convex hull.",
+      "dependencies": "The construction uses the Mathlib complex exponential on purely imaginary arguments, together with finite indexing and real convex hull.",
+      "hypotheses": "The radius is strictly positive and the enclosing conjecture restricts the side count to at least three. The separate area condition fixes the scale.",
+      "nonvacuity": "A centered circle with any positive radius and any phase determines such a polygon, which can be rescaled to have area one.",
+      "quantifiers": "Regularity of each region is witnessed by an existential center, radius, and phase for the fixed number of sides.",
+      "scope_and_credit": "The regular polygon in the authors’ conjecture is a geometric shape. Arbitrary placements of that shape are represented by the center and phase.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Unit area excludes a zero-area region. It fixes scale while allowing translation and rotation of the regular polygon.",
+      "clause": "unit-area-attainment",
+      "conclusion": "The witness itself is feasible and the remaining conjunction requires its content to attain the maximum of the class.",
+      "definitions": "The witness is a convex polygonal region of the correct side count whose planar volume is one and whose vertices have the required regular spacing.",
+      "dependencies": "This obligation uses the two polygon predicates and the equality of planar Mathlib volume to one, followed by a universal comparison.",
+      "hypotheses": "The witness satisfies the same convexity, side count, and area requirements as each competitor, in addition to being regular.",
+      "nonvacuity": "A regular polygon with any positive area can be dilated by the reciprocal of the square root of that area to obtain a geometrically feasible witness.",
+      "quantifiers": "For each allowed side count and degree there exists a single comparison region before the universal quantifier over competitors.",
+      "scope_and_credit": "The definite regular polygon in Kraus and Simanek’s statement supplies the proposed maximizing shape for every allowed parameter pair.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The weak order permits equality, including the witness compared with itself. Convexity and the exact side count are required throughout.",
+      "clause": "universal-upper-bound",
+      "conclusion": "The competitor’s value is at most the value of the regular witness. This is the upper-bound direction required for maximization.",
+      "definitions": "Both sides of the inequality are real squared distances for the same degree, obtained from the same infimum over complex polynomials.",
+      "dependencies": "The comparison uses the ordinary order on real numbers. The square-root interpretation is equivalent because the two objective values are nonnegative.",
+      "hypotheses": "The implications require the competitor to be a convex polygon with the prescribed number of extreme vertices and planar area one.",
+      "nonvacuity": "The witness belongs to the comparison class and realizes the proposed bound if the universal inequality is proved.",
+      "quantifiers": "Every competitor is universally quantified after the witness is chosen. The same witness must therefore dominate the entire class.",
+      "scope_and_credit": "The inequality is the explicit comparison expressed by the authors’ maximization claim. The published triangle corollaries establish two parameter instances.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality is a characterization of shape across placements. Translates and rotations of an area-one regular polygon remain eligible.",
+      "clause": "equality-classification",
+      "conclusion": "Equality implies regularity, and every regular member of the comparison class reaches the witness value.",
+      "definitions": "Equality of objective values is equivalent to existence of the circle center, positive radius, and phase representing the competitor as regular.",
+      "dependencies": "The biconditional uses equality of the same real objective from the inequality and reuses the explicitly defined regular polygon predicate.",
+      "hypotheses": "The equality test remains inside the hypotheses that the competitor is convex, has the specified count, and has area one.",
+      "nonvacuity": "The maximizing witness is a regular feasible member and is itself a case of equality.",
+      "quantifiers": "The equality test runs over the same universally quantified feasible competitors and uses the same witness as the upper bound.",
+      "scope_and_credit": "The source identifies the maximizing shape as the regular one. The authors’ uniqueness wording in the two triangle corollaries supports the shape interpretation.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "715b23f60678b009812cf772a4a4f1b6374d801bf02fd638286d5172de283057",
+  "repository": "lean4human/L4H-20261212-023630-6AF0-RegularPolygonsMaximizeBergmanPolynomialContent",
+  "reviewer_operation": "site-review-VqcXsz9qNjQoyQ6fyPWQ5wyvFvWh923MYxMbPQNYTns",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I checked page two of the fixed arXiv first version, including the degree-capped polynomial space, the definition of the content as a distance, and the complete original conjecture. The frozen manuscript and Lean proposition cover both quantified parameters, the exact convex side count and unit area, the regular feasible witness, the comparison with every feasible polygon, and equality exactly for the regular shape. Page three uses a separate symbol for zero-inclusive natural indices and explains the convexity hypothesis. Corollaries Two dot Eight and Two dot Eleven establish only the respective degree-one and degree-two triangle instances.",
+  "source_digest": "6fe65822d4515eea5a9d93412be3001881b4364be5d11944f6b9b3482687bfeb",
+  "target_id": "proposition"
+}
